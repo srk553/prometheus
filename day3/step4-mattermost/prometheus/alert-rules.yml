@@ -1,0 +1,10 @@
+groups:
+  - name: demo-alerts
+    rules:
+      - alert: TestAlert
+        expr: vector(1)
+        for: 10s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Test alert is firing"

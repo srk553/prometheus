@@ -1,0 +1,31 @@
+global:
+  resolve_timeout: 5m
+
+route:
+  receiver: mattermost
+  group_by: ['alertname', 'severity']
+  group_wait: 10s
+  group_interval: 5m
+  repeat_interval: 1h
+
+receivers:
+  - name: mattermost
+    mattermost_configs:
+      - webhook_url: 'http://mattermost:8065/hooks/ucbdxjix57ds5nrkept16zbfdc'
+        channel: '#mychannel'
+        username: 'Alertmanager'
+        icon_emoji: ':rotating_light:'
+        send_resolved: true
+        text: |
+          **Alert:** {{ .CommonLabels.alertname }}
+          **Severity:** {{ .CommonLabels.severity }}
+          **Description:** {{ .CommonAnnotations.description }}
+
+inhibit_rules:
+  - source_match:
+      severity: 'critical'
+    target_match:
+      severity: 'warning'
+    equal: ['alertname', 'instance']
+
+    

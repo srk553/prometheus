@@ -1,0 +1,19 @@
+route:
+  receiver: 'default'
+  group_wait: 10s
+  group_interval: 10s
+  repeat_interval: 1h
+  group_by: ['alertname', 'severity', 'instance']
+
+receivers:
+  - name: 'default'
+    webhook_configs:
+      - url: 'http://mattermost:8065/hooks/your-webhook-id'
+        send_resolved: true
+
+inhibit_rules:
+  - source_match:
+      severity: 'critical'
+    target_match:
+      severity: 'warning'
+    equal: ['alertname', 'instance']

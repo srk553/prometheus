@@ -1,0 +1,41 @@
+global:
+  # How long to wait before marking an alert as resolved
+  resolve_timeout: 5m
+
+# The root route, where all alerts enter
+route:
+  # Default receiver if no routes match
+  receiver: default
+  
+  # Group alerts by these labels (prevents spam)
+  group_by: ['alertname', 'severity']
+  
+  # Wait 10 seconds before sending the first notification
+  # This allows grouping multiple alerts together
+  group_wait: 10s
+  
+  # Wait 5 minutes before sending an update about the same group
+  group_interval: 5m
+  
+  # Minimum time to wait before repeating a notification
+  repeat_interval: 1h
+
+# Receivers define where alerts are sent
+receivers:
+  # Default receiver - placeholder for now
+  # In Step 5, we'll configure the Mattermost webhook
+  - name: default
+    # For now, just log to stdout (we can see in docker logs)
+    webhook_configs:
+      - url: 'http://localhost:5001/webhook'
+        send_resolved: true
+
+# Optional: Inhibition rules
+# Prevent notification flood during outages
+inhibit_rules:
+  # If a critical alert is firing, suppress warning alerts with same instance
+  - source_match:
+      severity: 'critical'
+    target_match:
+      severity: 'warning'
+    equal: ['alertname', 'instance']
