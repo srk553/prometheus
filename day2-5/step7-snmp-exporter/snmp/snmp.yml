@@ -1,0 +1,54 @@
+modules:
+  if_mib:
+    walk:
+      - sysDescr
+      - sysUpTime
+      - sysContact
+      - sysName
+      - sysLocation
+      - ifNumber
+      - ifMIB
+      - ifIndex
+      - ifDescr
+      - ifType
+      - ifSpeed
+      - ifPhysAddress
+      - ifAdminStatus
+      - ifOperStatus
+      - ifLastChange
+      - ifInOctets
+      - ifInUcastPkts
+      - ifInNUcastPkts
+      - ifInDiscards
+      - ifInErrors
+      - ifInUnknownProtos
+      - ifOutOctets
+      - ifOutUcastPkts
+      - ifOutNUcastPkts
+      - ifOutDiscards
+      - ifOutErrors
+      - ifOutQLen
+    version: 2
+    timeout: 10s
+    retries: 3
+
+  ucd_cpu_idle:
+    walk:
+      - laNames
+      - laLoad
+      - laConfig
+      - laLoadInt
+    lookups:
+      - labels: la_names
+        labelname: laIndex
+        results:
+          - laNames
+    version: 2
+    timeout: 10s
+
+  snmpv3_test:
+    walk:
+      - usmStats
+    version: 3
+    security_level: noAuthNoPriv
+    user: user
