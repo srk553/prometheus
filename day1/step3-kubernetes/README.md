@@ -18,7 +18,7 @@ Before starting, ensure:
 
 - kubectl is installed
 - Minikube is installed
-- A hypervisor (KVM2, VirtualBox, or HyperKit) is available
+- Docker is installed and running
 - At least 8GB RAM available
 
 Check your setup:
@@ -26,11 +26,32 @@ Check your setup:
 ```bash
 kubectl version --client
 minikube version
+docker --version
 ```
 
 ## Installing Minikube and kubectl
 
 If you haven't installed these yet:
+
+### Install Docker (Required)
+
+Minikube needs Docker to run. Make sure Docker is installed and running:
+
+```bash
+# Check Docker status
+docker --version
+sudo systemctl status docker
+
+# If not running, start Docker
+sudo systemctl start docker
+
+# Enable Docker on boot
+sudo systemctl enable docker
+
+# Add your user to docker group
+sudo usermod -aG docker $USER
+# Log out and log back in for group changes to take effect
+```
 
 ### Install kubectl
 
@@ -50,36 +71,14 @@ rm minikube-linux-amd64
 minikube version
 ```
 
-### Install a Hypervisor
-
-For Linux, KVM2 is recommended:
-
-```bash
-# Install libvirt and KVM
-sudo apt-get update
-sudo apt-get install -y libvirt-bin qemu-kvm
-
-# Download and install kvm2 driver
-curl -LO https://storage.googleapis.com/minikube/releases/latest/docker-machine-driver-kvm2
-sudo install docker-machine-driver-kvm2 /usr/local/bin/
-```
-
-Alternatively, install VirtualBox from https://www.virtualbox.org/wiki/Linux_Downloads
-
 ## Starting Minikube
 
 ### Create the Minikube Cluster
 
-Start Minikube with the KVM2 driver (recommended for Linux):
+Start Minikube with the Docker driver (uses Docker containers instead of VMs):
 
 ```bash
-minikube start --driver=kvm2 --memory=4096 --cpus=4
-```
-
-Or with VirtualBox:
-
-```bash
-minikube start --driver=virtualbox --memory=4096 --cpus=4
+minikube start --driver=docker --memory=4096 --cpus=4
 ```
 
 Or let Minikube choose the best available driver:
@@ -565,10 +564,11 @@ Check virtualization support:
 grep -E 'vmx|svm' /proc/cpuinfo
 ```
 
-If using KVM, ensure libvirtd is running:
+Ensure Docker is running:
 
 ```bash
-sudo systemctl status libvirtd
+sudo systemctl status docker
+sudo systemctl start docker
 ```
 
 ## What's Next?
