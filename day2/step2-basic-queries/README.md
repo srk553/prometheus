@@ -86,7 +86,7 @@ prometheus_http_requests_total{handler="/api/v1/query"}
 prometheus_http_requests_total{method="GET", status="200"}
 
 # OR - match any condition (using | in regex)
-prometheus_http_requests_total{status=~"200|201"}
+prometheus_http_requests_total{code=~"200|302"}
 ```
 
 ### Negative Matching
@@ -95,8 +95,10 @@ prometheus_http_requests_total{status=~"200|201"}
 # Not equal
 prometheus_http_requests_total{method!="OPTIONS"}
 
-# Not matching regex
+# Not matching 
 prometheus_http_requests_total{handler!="/metrics"}
+# Not with regex for the handler starting with /-/
+prometheus_http_requests_total{handler!~"/-/.*"}
 ```
 
 ---
@@ -107,13 +109,13 @@ Use `=~` for regex matching:
 
 ```promql
 # Status codes starting with 2
-prometheus_http_requests_total{status=~"2.."}
+prometheus_http_requests_total{code=~"2.."}
 
 # Status codes 2xx
-prometheus_http_requests_total{status=~"^2"}
+prometheus_http_requests_total{code=~"^2.."} #need to check
 
 # All except OPTIONS method
-prometheus_http_requests_total{method!~"OPTIONS|HEAD"}
+prometheus_http_requests_total{code!~"2.."}
 ```
 
 Regex operators:
@@ -140,7 +142,7 @@ prometheus_tsdb_head_series
 ### Arithmetic Operators
 
 ```promql
-# Divide by 1 million for readable numbers
+# Divide by 1 million for readable numbers if the number of time series is large
 prometheus_tsdb_head_series / 1000000
 ```
 
@@ -187,7 +189,7 @@ Result shows multiple time series with different labels (method, handler, status
 Get only GET requests:
 
 ```promql
-prometheus_http_requests_total{method="GET"}
+prometheus_http_requests_total{handler="/metrics"}
 ```
 
 ### Exercise 3: Multiple Filters
@@ -195,7 +197,8 @@ prometheus_http_requests_total{method="GET"}
 Get GET requests that returned 200:
 
 ```promql
-prometheus_http_requests_total{method="GET", status="200"}
+prometheus_http_requests_total{handler="/metrics", code="200"}
+
 ```
 
 ### Exercise 4: Regex Match

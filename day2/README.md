@@ -108,6 +108,7 @@ cat README.md
 
 Since we're using only Prometheus (no exporters), we'll query Prometheus's built-in self-monitoring metrics:
 
+
 | Metric | Type | Description |
 |--------|------|-------------|
 | `up` | Gauge | Target availability (1=up, 0=down) |

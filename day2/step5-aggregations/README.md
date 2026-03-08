@@ -40,8 +40,8 @@ sum(increase(prometheus_http_requests_total[5m]))
 Average of all values.
 
 ```promql
-# Average time series count across targets
-avg(prometheus_tsdb_head_series)
+# Average http requests 
+avg(prometheus_http_requests_total)
 ```
 
 ### 3. min() / max()
@@ -49,11 +49,11 @@ avg(prometheus_tsdb_head_series)
 Minimum or maximum value.
 
 ```promql
-# Minimum time series count
-min(prometheus_tsdb_head_series)
+# Minimum http requests 
+min(prometheus_http_requests_total)
 
-# Maximum time series count
-max(prometheus_tsdb_head_series)
+# Maximum http requests 
+max(prometheus_http_requests_total)
 ```
 
 ### 4. count()
@@ -64,8 +64,8 @@ Count of time series.
 # How many time series for HTTP requests
 count(prometheus_http_requests_total)
 
-# How many GET requests time series
-count(prometheus_http_requests_total{method="GET"})
+# How many /metrics endpoints
+count(prometheus_http_requests_total{handler="/metrics"})
 ```
 
 ### 5. topk() / bottomk()
@@ -73,11 +73,11 @@ count(prometheus_http_requests_total{method="GET"})
 Top or bottom k values.
 
 ```promql
-# Top 5 largest time series counts
-topk(5, prometheus_tsdb_head_series)
+# Top 5 largest http_requests
+topk(5, prometheus_http_requests_total)
 
 # Bottom 3 smallest values
-bottomk(3, prometheus_tsdb_head_series)
+bottomk(3, prometheus_http_requests_total)
 ```
 
 ### 6. stddev() / stdvar()
@@ -86,10 +86,10 @@ Standard deviation and variance.
 
 ```promql
 # Standard deviation of time series
-stddev(prometheus_tsdb_head_series)
+stddev(prometheus_http_requests_total)
 
 # Variance of time series
-stdvar(prometheus_tsdb_head_series)
+stdvar(prometheus_http_requests_total)
 ```
 
 ---
@@ -136,11 +136,11 @@ sum by (method) (prometheus_http_requests_total)
 For now, let's use a simpler approach with filters:
 
 ```promql
-# GET requests total
-sum(prometheus_http_requests_total{method="GET"})
+# handlers requests total
+sum(prometheus_http_requests_total{handler="/metrics"})
 
-# POST requests total  
-sum(prometheus_http_requests_total{method="POST"})
+# succesufl requests total  
+sum(prometheus_http_requests_total{code="200"})
 ```
 
 ### Example 3: Average Memory

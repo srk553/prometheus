@@ -76,6 +76,10 @@ go_goroutines
 
 **Note**: Prometheus's built-in metrics don't include histograms by default. This is for reference:
 
+```
+prometheus_http_response_size_bytes_bucket{handler="/assets/*filepath", instance="localhost:9090", job="prometheus", le="100.0"}
+```
+
 ```promql
 # Example (not available in default Prometheus)
 http_request_duration_seconds_bucket{le="0.1"}
@@ -100,6 +104,33 @@ http_request_duration_seconds_count
 - Less commonly used than histograms
 
 **Note**: Summaries are less common in practice. Most use histograms instead.
+
+```
+prometheus_engine_query_duration_seconds 
+```
+
+is a Prometheus internal metric that measures how long Prometheus takes to execute queries in the query engine.
+
+| slice                 | Meaning                                 |
+| --------------------- | --------------------------------------- |
+| `inner_eval`          | actual evaluation of PromQL expressions |
+| `prepare_time`        | time preparing the query                |
+| `result_sort`         | sorting query results                   |
+| `query_result_append` | assembling final results                |
+
+Why it is a Summary
+
+Because it exposes:
+
+- quantile labels (0.5, 0.9, 0.99)
+
+- _sum
+
+- _count
+
+Summary → Quantiles
+
+Histogram → Buckets (bins)
 
 ---
 

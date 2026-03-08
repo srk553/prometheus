@@ -91,7 +91,7 @@ This groups by all labels EXCEPT `instance`.
 
 ```promql
 # With by - keeps only method in output
-sum by (method) (prometheus_http_requests_total)
+sum by (code) (prometheus_http_requests_total)
 # Result: {method="GET"} 123, {method="POST"} 456
 
 # With without - keeps all other labels

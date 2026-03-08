@@ -55,12 +55,11 @@ rate(process_cpu_seconds_total[5m])
 Returns the total increase over the time range.
 
 ```promql
-# Total HTTP requests in last 5 minutes
-increase(prometheus_http_requests_total[5m])
+# Total HTTP requests in last 1 minutes
+increase(prometheus_http_requests_total{handler="/metrics"}[1m])
 
 # Total HTTP requests in last 1 hour
-increase(prometheus_http_requests_total[1h])
-```
+increase(prometheus_http_requests_total{handler="/metrics"}[1h])```
 
 **Use case**: When you want the actual count, not the rate.
 
@@ -94,12 +93,13 @@ deriv(process_resident_memory_bytes[5m])
 
 ### iderv()
 
-Instant derivative - based on last two points.
+Instant derivative - based on last two points. not available dont use
 
 ```promql
 # Instant derivative
-iderv(prometheus_http_seconds_total[5m])
+  ideriv(prometheus_http_seconds_total[5m])
 ```
+no such funciton
 
 ### delta()
 
@@ -120,7 +120,6 @@ delta(process_resident_memory_bytes[5m])
 | `irate()` | Counters (volatile) | Instant per-second rate |
 | `increase()` | Counters | Total increase in period |
 | `deriv()` | Gauges | Per-second rate of change |
-| `iderv()` | Gauges (volatile) | Instant per-second derivative |
 | `delta()` | Gauges | Total change in period |
 
 ---
@@ -224,7 +223,7 @@ done
 Then query:
 
 ```promql
-rate(prometheus_http_requests_total[1m])
+rate(prometheus_http_requests_total{handler="/graph"}[1m])
 ```
 
 ---
@@ -252,13 +251,13 @@ increase(prometheus_http_requests_total[5m])
 Requests per second by HTTP method:
 
 ```promql
-rate(prometheus_http_requests_total[5m])
+rate(prometheus_http_requests_total{handler="/graph"}[5m])
 ```
 
 Then filter:
 
 ```promql
-rate(prometheus_http_requests_total{method="GET"}[5m])
+curl -s -o /dev/null -w "%{http_code}\n" http://localhost:9090/graph
 ```
 
 ### Exercise 4: Derivative

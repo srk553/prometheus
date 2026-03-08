@@ -59,8 +59,8 @@ Useful when: You want the total count over a period.
 Average value over the time range.
 
 ```promql
-# Average number of time series in last 10 minutes
-avg_over_time(prometheus_tsdb_head_series[10m])
+# Average number of http requestz in last 10 minutes
+avg_over_time(prometheus_http_requests_total[10m])
 
 # Average memory usage over last 5 minutes
 avg_over_time(process_resident_memory_bytes[5m]) / 1024 / 1024
@@ -76,7 +76,7 @@ Minimum value in the time range.
 
 ```promql
 # Minimum time series count in last 10 minutes
-min_over_time(prometheus_tsdb_head_series[10m])
+min_over_time(process_resident_memory_bytes[10m])/1024/1024
 ```
 
 Useful when: Finding the lowest point during a period.
@@ -89,7 +89,7 @@ Maximum value in the time range.
 
 ```promql
 # Maximum time series count in last 10 minutes
-max_over_time(prometheus_tsdb_head_series[10m])
+max_over_time(process_resident_memory_bytes[10m])/1024/1024
 ```
 
 Useful when: Finding peaks during a period.
@@ -102,7 +102,7 @@ Number of samples in the time range.
 
 ```promql
 # How many samples were collected in last 5 minutes
-# With 15s scrape interval, should be ~20
+# With 15s scrape interval, should be ~20 - 4  per min times 5 minutes
 count_over_time(prometheus_http_requests_total[5m])
 ```
 
@@ -128,11 +128,11 @@ Useful when: Understanding metric variability.
 Time range functions work with filtered metrics:
 
 ```promql
-# Sum of GET requests only
-sum_over_time(prometheus_http_requests_total{method="GET"}[5m])
+# Sum of requests only
+sum_over_time(prometheus_http_requests_total[5m])
 
 # Average of successful responses (2xx)
-avg_over_time(prometheus_http_requests_total{status=~"2.."}[10m])
+avg_over_time(prometheus_http_requests_total{code=~"2.."}[10m])
 ```
 
 ---
@@ -252,10 +252,10 @@ avg_over_time(prometheus_tsdb_head_series[5m])
 
 ### Exercise 2: Filtered Range
 
-Query average GET requests over last 5 minutes:
+Query average  requests over last 5 minutes:
 
 ```promql
-avg_over_time(prometheus_http_requests_total{method="GET"}[5m])
+avg_over_time(prometheus_http_requests_total[5m])
 ```
 
 ### Exercise 3: Min/Max Range
